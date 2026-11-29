@@ -56,6 +56,10 @@ jobs:
             repo/playwright-report
             repo/test-results
           retention-days: 14
+  sonar:
+    uses: cnewbywa/.github/.github/workflows/sonar.yml@main
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
   codeql:
     permissions:
       contents: read
