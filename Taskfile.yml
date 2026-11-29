@@ -1,0 +1,41 @@
+version: "3"
+
+includes:
+  common:
+    taskfile: ../.github/taskfiles/common.yml
+    flatten: true
+  stack:
+    taskfile: ../.github/taskfiles/stack.yml
+    flatten: true
+
+vars:
+  BASE_URL: '{{.BASE_URL | default "http://127.0.0.1:8080"}}'
+  # renovate: datasource=docker depName=grafana/k6
+  K6_VERSION: 2.4.0
+
+tasks:
+  default:
+    silent: true
+    cmds:
+      - task --list
+
+  install:
+    desc: Install dependencies and Playwright's browsers
+    cmds:
+      - pnpm install --frozen-lockfile
+      - pnpm exec playwright install
+
+  test:
+    desc: Type-check and run end-to-end tests against a running stack (task test -- <args>)
+    env:
+      BASE_URL: '{{.BASE_URL}}'
+    cmds:
+      - pnpm run typecheck
+      - pnpm run e2e {{.CLI_ARGS}}
+
+  perf:
+    desc: Run the k6 load check against a running stack
+    cmds:
+      - >-
+        docker run --rm --network host -e BASE_URL={{.BASE_URL}}
+        -v "{{.ROOT_DIR}}/perf:/perf:ro" grafana/k6:{{.K6_VERSION}} run /perf/smoke.ts

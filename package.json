@@ -1,0 +1,22 @@
+{
+  "name": "@cnewbywa/system-tests",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "e2e": "playwright test",
+    "smoke": "playwright test --grep @smoke"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/k6": "2.4.1",
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  }
+}

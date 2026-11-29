@@ -1,0 +1,67 @@
+name: CI
+# Pull requests and main run the suite against the latest published images; nightly repeats it.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "43 2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  repo:
+    uses: cnewbywa/.github/.github/workflows/repo-checks.yml@main
+  e2e:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: repo
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: cnewbywa/.github
+          path: .github
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: cnewbywa/deploy
+          path: deploy
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "26"
+          package-manager-cache: false
+      - run: npm install --global pnpm@12.23.0
+      - uses: go-task/setup-task@a00fbb05ce67b35648be3c78cbc9fd85354c757e # v2.2.0
+        with:
+          repo-token: ${{ github.token }}
+      - run: task up
+        working-directory: repo
+      - run: pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps
+        working-directory: repo
+      - run: task test
+        working-directory: repo
+      - run: task perf
+        working-directory: repo
+      - if: failure()
+        run: task logs & sleep 5; kill $! || true
+        working-directory: repo
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: |
+            repo/playwright-report
+            repo/test-results
+          retention-days: 14
+  codeql:
+    permissions:
+      contents: read
+      security-events: write
+    uses: cnewbywa/.github/.github/workflows/codeql.yml@main
+    with:
+      languages: '["javascript-typescript","actions"]'
+  dependency-review:
+    uses: cnewbywa/.github/.github/workflows/dependency-review.yml@main
