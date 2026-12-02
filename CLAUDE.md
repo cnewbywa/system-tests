@@ -1,8 +1,6 @@
-# system-tests
+@AGENTS.md
 
-Plans: https://github.com/cnewbywa/platform-plans (read-only mirror).
+## Claude Code
 
-## Skills and rules
-
-- Skill stack: core, typescript, review (from `ai-skills`).
-- Non-negotiable: Stays implementation-neutral: the same tests pass on both implementations.
+- Skill stack: core, typescript, review (from `ai-skills`), enabled in `.claude/settings.json`.
+- `task review` reviews the current branch with the reviewer agents (needs Claude Code).
