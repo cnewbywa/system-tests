@@ -10,3 +10,7 @@ Plans: https://github.com/cnewbywa/platform-plans (read-only mirror).
 ## Non-negotiables
 
 - Stays implementation-neutral: the same tests pass on both implementations.
+
+## Skills
+
+- Skill stack: core, typescript, review (from `ai-skills`).
