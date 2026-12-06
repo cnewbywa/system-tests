@@ -4,7 +4,7 @@
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=26"
   },
@@ -14,7 +14,7 @@
     "smoke": "playwright test --grep @smoke"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@types/k6": "2.4.1",
     "@types/node": "26.6.11",
     "typescript": "7.0.2"
