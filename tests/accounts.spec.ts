@@ -89,10 +89,11 @@ test("sign up, turn on MFA, sign in with it and see the own profile", { tag: "@s
     return enableAuthenticator(page);
   });
 
+  // A new browser: no session at the app and none at the identity provider.
+  const context = await browser.newContext();
+  const other = await context.newPage();
+
   await test.step("sign in elsewhere with the password and a code", async () => {
-    // A new browser: no session at the app and none at the identity provider.
-    const context = await browser.newContext();
-    const other = await context.newPage();
     await other.goto(appUrl);
     await other.getByRole("link", { name: "Sign in or register" }).click();
     await other.locator("#username").fill(username);
@@ -118,6 +119,19 @@ test("sign up, turn on MFA, sign in with it and see the own profile", { tag: "@s
       0,
       0,
     ]);
-    await context.close();
   });
+
+  await test.step("sign out, and be asked who you are again", async () => {
+    await other.getByRole("button", { name: "Sign out" }).click();
+    const signIn = other.getByRole("link", { name: "Sign in or register" });
+    await expect(signIn).toBeVisible();
+    expect((await context.request.get(`${appUrl}/api/session`)).status()).toBe(401);
+
+    // The identity provider's session has ended too. A name to type, not only a password: a
+    // provider that merely re-confirms a live session already knows the name.
+    await signIn.click();
+    await expect(other.locator("#username")).toBeVisible();
+    await expect(other.locator("#password")).toBeVisible();
+  });
+  await context.close();
 });
