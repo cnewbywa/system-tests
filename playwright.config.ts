@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 // The same suite runs against either implementation: start its stack, then point here.
-const baseURL = process.env.BASE_URL ?? "http://127.0.0.1:8080";
+const baseURL = process.env.BASE_URL ?? "https://app.localtest.me";
 const ci = Boolean(process.env.CI);
 
 export default defineConfig({
@@ -12,6 +12,9 @@ export default defineConfig({
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL,
+    // The local stack signs its certificate with its own authority, which browsers do not know.
+    ignoreHTTPSErrors: new URL(baseURL).hostname.endsWith(".localtest.me"),
+    locale: "en-GB",
     testIdAttribute: "data-testid",
     trace: "retain-on-failure",
     screenshot: "only-on-failure",

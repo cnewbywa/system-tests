@@ -27,7 +27,20 @@ task test
 task perf
 ```
 
+The stack takes a minute to become healthy after `task up`.
 On a fresh Ubuntu, the browsers also need system libraries: `sudo pnpm exec playwright install-deps`.
+
+The tests use `https://app.localtest.me`, `https://auth.localtest.me` and Mailpit at `http://127.0.0.1:8025`
+(`BASE_URL`, `KEYCLOAK_URL`, `MAILPIT_URL`). To clean up they read the Keycloak admin password from
+`../deploy/<IMPL>/.env`, or from `KEYCLOAK_ADMIN_PASSWORD`.
+
+## What is covered
+
+| Journey | File |
+| --- | --- |
+| Sign up, confirm the email address, turn on MFA, sign in with it, see the own profile | `tests/accounts.spec.ts` |
+
+A run leaves the test account's profile in the stack's database: the application cannot delete accounts yet.
 
 ## Licence
 
