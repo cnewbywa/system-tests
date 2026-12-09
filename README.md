@@ -8,8 +8,8 @@ See the [project overview](https://github.com/cnewbywa/.github) and the [plans](
 
 ## Run
 
-Needs Docker and clones of [`.github`](https://github.com/cnewbywa/.github) and
-[`deploy`](https://github.com/cnewbywa/deploy) next to this one.
+Needs Docker and clones of [`.github`](https://github.com/cnewbywa/.github),
+[`deploy`](https://github.com/cnewbywa/deploy) and [`identity`](https://github.com/cnewbywa/identity) next to this one.
 
 ```bash
 task up
@@ -30,9 +30,9 @@ task perf
 The stack takes a minute to become healthy after `task up`.
 On a fresh Ubuntu, the browsers also need system libraries: `sudo pnpm exec playwright install-deps`.
 
-The tests use `https://app.localtest.me`, `https://auth.localtest.me` and Mailpit at `http://127.0.0.1:8025`
+The tests use `https://app.localtest.me`, `https://auth.localtest.me:8443` and Mailpit at `http://127.0.0.1:8025`
 (`BASE_URL`, `KEYCLOAK_URL`, `MAILPIT_URL`). To clean up they read the Keycloak admin password from
-`../deploy/<IMPL>/.env`, or from `KEYCLOAK_ADMIN_PASSWORD`.
+`../identity/.env`, or from `KEYCLOAK_ADMIN_PASSWORD`.
 
 ## What is covered
 

@@ -2,19 +2,18 @@
 import { readFileSync } from "node:fs";
 import { type APIRequestContext, expect } from "@playwright/test";
 
-const implementation = process.env.IMPL ?? "micronaut";
 export const appUrl = process.env.BASE_URL ?? "https://app.localtest.me";
-const keycloakUrl = process.env.KEYCLOAK_URL ?? "https://auth.localtest.me";
+const keycloakUrl = process.env.KEYCLOAK_URL ?? "https://auth.localtest.me:8443";
 const mailpitUrl = process.env.MAILPIT_URL ?? "http://127.0.0.1:8025";
 
-/** The local stack generates its secrets into the deploy clone next to this repository. */
+/** The identity platform generates its secrets into the identity clone next to this repository. */
 function adminPassword(): string {
-  const file = new URL(`../../../deploy/${implementation}/.env`, import.meta.url);
+  const file = new URL("../../../identity/.env", import.meta.url);
   const password =
     process.env.KEYCLOAK_ADMIN_PASSWORD ??
     /^KEYCLOAK_ADMIN_PASSWORD=(.*)$/m.exec(readFileSync(file, "utf8"))?.[1];
   if (!password) {
-    throw new Error("KEYCLOAK_ADMIN_PASSWORD is not set and not in the stack's .env");
+    throw new Error("KEYCLOAK_ADMIN_PASSWORD is not set and not in identity/.env");
   }
   return password;
 }
