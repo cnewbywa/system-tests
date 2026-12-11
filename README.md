@@ -28,7 +28,15 @@ task perf
 ```
 
 The stack takes a minute to become healthy after `task up`.
-On a fresh Ubuntu, the browsers also need system libraries: `sudo pnpm exec playwright install-deps`.
+On a fresh Ubuntu, the browsers also need system libraries (`sudo pnpm exec playwright install-deps`),
+or run them in Playwright's own image instead, which needs no browsers on your machine:
+
+```bash
+task test:container
+```
+
+It takes Playwright's arguments after `--`, and joins the running stack's Docker networks
+(`pnpm install` still has to have run). CI runs the tests directly on its runner.
 
 The tests use `https://app.localtest.me`, `https://auth.localtest.me:8443` and Mailpit at `http://127.0.0.1:8025`
 (`BASE_URL`, `KEYCLOAK_URL`, `MAILPIT_URL`). To clean up they read the Keycloak admin password from
