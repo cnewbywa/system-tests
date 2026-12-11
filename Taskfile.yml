@@ -32,6 +32,12 @@ tasks:
       - pnpm run typecheck
       - pnpm run e2e {{.CLI_ARGS}}
 
+  test:container:
+    desc: Run the browser tests in Playwright's image, with nothing to install for the browsers (-- <args>)
+    cmds:
+      - pnpm run typecheck
+      - 'IMPL="{{.IMPL | default "micronaut"}}" bash scripts/test-container.sh {{.CLI_ARGS}}'
+
   perf:
     desc: Run the k6 load check against a running stack
     cmds:
